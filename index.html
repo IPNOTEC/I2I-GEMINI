@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPNOTEC I2I - Innovative Internships</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* VIBGYOR Colors (keeping original for accents/glows) */
+            --violet: #8F00F0;
+            --indigo: #0070B0;
+            --blue: #00B0F0;
+            --green: #45DE10;
+            --yellow: #FFF000;
+            --red: #FF000F;
+            
+            /* Custom Colors for Grey/Black Background and White Text */
+            --dark-bg: #000000;
+            --darker-bg: #111111;
+            --grid-color: rgba(143, 0, 240, 0.1);
+            --text-glow: 0 0 10px var(--violet), 0 0 20px var(--blue);
+            --text-color: white; /* Explicitly white text */
+            --section-bg: rgba(10, 10, 10, 0.7); /* Darker background for content sections */
+            --card-bg: rgba(20, 20, 20, 0.8); /* Slightly lighter dark for cards */
+            --border-color: rgba(143, 0, 240, 0.2); /* Border color for sections/cards */
+            --solved-color: var(--green);
+            --not-solved-color: var(--red);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-color);
+            overflow-x: hidden;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(143, 0, 240, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(0, 112, 176, 0.05) 0%, transparent 20%);
+        }
+        
+        /* Loading Animation (kept for completeness, though not functional in static HTML) */
+        #loadingScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--darker-bg);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 1s ease-out;
+            display: none; /* Hide loading screen for static pitch deck */
+        }
+        
+     .loading-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            text-shadow: var(--text-glow);
+            color: var(--violet);
+            letter-spacing: 4px;
+        }
+        
+     .loading-subtitle {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 4px;
+            margin-bottom: 3rem;
+            color: var(--blue);
+        }
+        
+     .loading-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(var(--grid-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.3;
+            z-index: -1;
+        }
+        
+     .loading-bar-container {
+            width: 70%;
+            max-width: 500px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+     .loading-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--violet), var(--blue));
+            border-radius: 10px;
+            box-shadow: 0 0 15px var(--violet);
+            transition: width 3s ease-in-out;
+        }
+        
+     .loading-status {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--blue);
+        }
+        
+     .glow-border {
+            position: absolute;
+            height: 100%;
+            width: 100%;
+            top: 0;
+            left: 0;
+            box-shadow: 
+                inset 0 0 20px var(--violet),
+                0 0 50px var(--blue);
+            border-radius: 5px;
+            animation: glow-pulse 3s infinite alternate;
+            pointer-events: none;
+        }
+        
+        @keyframes glow-pulse {
+            0% { box-shadow: inset 0 0 10px var(--violet), 0 0 30px var(--blue); }
+            100% { box-shadow: inset 0 0 20px var(--violet), 0 0 60px var(--blue); }
+        }
+        
+        /* Main Content */
+        #mainContent {
+            display: block; /* Ensure main content is visible */
+            opacity: 1; /* Ensure main content is visible */
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        /* Header with animated logo */
+        header {
+            position: relative;
+            padding: 3rem 0;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+     .logo-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+        
+     .ipnotec-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4.5rem;
+            font-weight: 900;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: transparent;
+            -webkit-text-stroke: 1.5px var(--violet);
+            position: relative;
+            text-shadow: var(--text-glow);
+            animation: logoGlow 3s infinite alternate;
+        }
+        
+     .i2i-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            color: var(--blue);
+            text-shadow: 0 0 15px var(--blue);
+            margin-top: 1rem;
+            letter-spacing: 3px;
+            animation: blink 1.5s infinite alternate;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        
+     .io-animation {
+            position: absolute;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--blue);
+            text-shadow: 0 0 15px var(--blue);
+            animation: float 4s infinite ease-in-out;
+        }
+        
+     .io-animation:nth-child(1) {
+            top: -15px;
+            left: 30px;
+            animation-delay: 0s;
+        }
+        
+     .io-animation:nth-child(2) {
+            bottom: -15px;
+            right: 30px;
+            animation-delay: 0.5s;
+        }
+        
+     .tagline {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            color: var(--blue);
+            margin-bottom: 2rem;
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px rgba(0, 176, 240, 0.3);
+            font-weight: 300;
+        }
+        
+        /* Hero Section */
+     .hero {
+            max-width: 1200px;
+            margin: 0 auto 4rem;
+            padding: 0 2rem;
+            text-align: center;
+        }
+        
+     .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            background: linear-gradient(90deg, var(--violet), var(--blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(143, 0, 240, 0.5);
+        }
+        
+     .hero p {
+            font-size: 1.4rem;
+            max-width: 900px;
+            margin: 0 auto 2rem;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 300;
+        }
+        
+     .earn-badge {
+            background: linear-gradient(135deg, var(--green), var(--blue));
+            border-radius: 50px;
+            padding: 1rem 2.5rem;
+            display: inline-block;
+            margin: 2rem 0;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            box-shadow: 0 0 30px rgba(69, 222, 16, 0.5);
+            animation: badge-pulse 2s infinite alternate;
+        }
+        
+        @keyframes badge-pulse {
+            0% { transform: scale(1); box-shadow: 0 0 30px rgba(69, 222, 16, 0.5); }
+            100% { transform: scale(1.05); box-shadow: 0 0 50px rgba(69, 222, 16, 0.8); }
+        }
+        
+     .studio-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+            margin: 3rem 0;
+            box-shadow: 0 0 30px rgba(143, 0, 240, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+     .studio-image::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at center, transparent 0%, rgba(143, 0, 240, 0.1) 70%, transparent 100%),
+                linear-gradient(45deg, transparent 0%, rgba(0, 112, 176, 0.05) 50%, transparent 100%);
+            animation: gridScan 5s infinite linear;
+        }
+        
+        @keyframes gridScan {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 100%; }
+        }
+        
+     .studio-image-text {
+            position: relative;
+            z-index: 2;
+            font-size: 3rem;
+            text-shadow: 0 0 20px var(--violet);
+            color: white;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            animation: textPulse 3s infinite alternate;
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        @keyframes textPulse {
+            0% { text-shadow: 0 0 10px var(--violet); }
+            100% { text-shadow: 0 0 30px var(--violet), 0 0 50px var(--blue); }
+        }
+        
+        /* Content Sections */
+     .section {
+            max-width: 1200px;
+            margin: 0 auto 5rem;
+            padding: 0 2rem;
+        }
+        
+     .section-title {
+            color: var(--violet);
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+            text-shadow: 0 0 10px rgba(143, 0, 240, 0.5);
+            position: relative;
+            display: inline-block;
+            font-weight: 700;
+            padding-bottom: 10px;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+     .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--violet), var(--blue));
+            border-radius: 2px;
+        }
+        
+     .content-section {
+            background: var(--section-bg);
+            border-radius: 15px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 0 30px rgba(143, 0, 240, 0.1);
+        }
+        
+     .content-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--violet), var(--blue));
+        }
+        
+        /* Cyber Grid Background */
+     .cyber-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(var(--grid-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.5;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        /* Particles */
+     .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+     .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--violet);
+            opacity: 0.7;
+            animation: float 15s infinite linear;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-100vh) scale(1.2); opacity: 0; }
+        }
+        
+        /* Stats Grid */
+     .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+        
+     .stat-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 2.5rem 2rem;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: all 0.4s ease;
+        }
+        
+     .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(143, 0, 240, 0.2);
+            border-color: var(--violet);
+        }
+        
+     .stat-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--blue); /* Using blue for stat icons */
+            text-shadow: 0 0 15px var(--blue);
+        }
+        
+     .stat-number {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--violet); /* Using violet for stat numbers */
+            font-weight: 600;
+        }
+        
+     .stat-text {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        
+     .stat-source {
+            color: var(--blue); /* Using blue for stat source */
+            font-size: 1rem;
+            font-weight: 500;
+            text-shadow: 0 0 10px var(--blue);
+        }
+        
+        /* Programs Section */
+     .programs-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+     .program-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+        
+     .program-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, 
+                var(--violet), 
+                var(--blue)); /* Using violet/blue for program card top border */
+            border-radius: 2px;
+        }
+        
+     .program-title {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--violet); /* Using violet for program titles */
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+     .program-description {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        
+        /* Accordion for expandable content */
+      .accordion-item {
+            border-bottom: 1px solid rgba(143, 0, 240, 0.2);
+            margin-bottom: 1rem;
+        }
+        
+      .accordion-header {
+            padding: 1rem 0;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--blue);
+            font-family: 'Orbitron', sans-serif; /* Apply Orbitron to accordion headers */
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+      .accordion-header::after {
+            content: '[+]';
+            font-weight: 700;
+            color: var(--violet); /* Using violet for accordion icon */
+            transition: transform 0.3s ease;
+        }
+        
+      .accordion-item.active.accordion-header::after {
+            content: '[-]';
+            color: var(--blue); /* Using blue for active accordion icon */
+        }
+        
+      .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            padding: 0 1rem;
+        }
+        
+      .accordion-content p,.accordion-content ul,.accordion-content ol,.accordion-content table {
+            padding-bottom: 1.5rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        /* Course Formats */
+     .course-formats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+        
+     .format-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+        
+     .format-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 176, 240, 0.2);
+        }
+        
+     .format-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--blue), var(--violet)); /* Using blue/violet for format card top border */
+        }
+        
+     .format-title {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--blue); /* Using blue for format titles */
+        }
+        
+     .format-tag {
+            background: var(--violet); /* Using violet for format tags */
+            color: black;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            display: inline-block;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+        
+        /* Forms */
+     .form-container {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 3rem;
+            margin-top: 2rem;
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+        
+     .form-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--violet), var(--blue));
+        }
+        
+     .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+     .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            color: var(--violet);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        
+     .form-group input, 
+     .form-group select, 
+     .form-group textarea {
+            width: 100%;
+            padding: 14px;
+            background: rgba(10, 10, 10, 0.5);
+            border: 1px solid rgba(143, 0, 240, 0.3);
+            border-radius: 8px;
+            color: white;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            font-family: 'Rajdhani', sans-serif;
+        }
+        
+     .form-group input:focus, 
+     .form-group select:focus, 
+     .form-group textarea:focus {
+            outline: none;
+            border-color: var(--violet);
+            box-shadow: 0 0 15px rgba(143, 0, 240, 0.5);
+        }
+        
+     .submit-btn {
+            background: linear-gradient(135deg, var(--violet), var(--blue));
+            color: white;
+            border: none;
+            padding: 16px 30px;
+            font-size: 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            margin-top: 1rem;
+            box-shadow: 0 0 20px rgba(143, 0, 240, 0.3);
+        }
+
+     .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px rgba(143, 0, 240, 0.5);
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+            background: rgba(20, 20, 20, 0.8);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(143, 0, 240, 0.1);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(143, 0, 240, 0.2);
+            color: var(--text-color);
+        }
+
+        th {
+            background: linear-gradient(90deg, var(--violet), var(--blue));
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* General text styling */
+     .content-section p,.content-section ul,.content-section ol {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 1rem;
+        }
+
+     .content-section h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            color: var(--blue);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 8px rgba(0, 176, 240, 0.3);
+        }
+
+     .content-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+     .content-section ul li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+     .content-section ul li::before {
+            content: '»';
+            position: absolute;
+            left: 0;
+            color: var(--green);
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 5rem;
+            border-top: 1px solid rgba(143, 0, 240, 0.2);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+         .hero h1 {
+                font-size: 2.5rem;
+            }
+         .hero p {
+                font-size: 1.1rem;
+            }
+         .ipnotec-logo {
+                font-size: 3rem;
+            }
+         .i2i-logo {
+                font-size: 1.8rem;
+            }
+         .tagline {
+                font-size: 1.2rem;
+            }
+         .section-title {
+                font-size: 2rem;
+            }
+         .content-section {
+                padding: 1.5rem;
+            }
+         .stats-grid,.programs-container,.course-formats {
+                grid-template-columns: 1fr;
+            }
+         .stat-number {
+                font-size: 2.5rem;
+            }
+         .program-title {
+                font-size: 1.8rem;
+            }
+         .studio-image {
+                height: 250px;
+            }
+         .studio-image-text {
+                font-size: 2rem;
+            }
+        }
+
+        /* New Styles for Graphical Comparison */
+       .comparison-container {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: var(--card-bg);
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 0 20px rgba(143, 0, 240, 0.1);
+        }
+
+       .comparison-container h3 {
+            text-align: center;
+            color: var(--violet);
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            text-shadow: 0 0 10px rgba(143, 0, 240, 0.5);
+        }
+
+       .comparison-grid-header {
+            display: grid;
+            grid-template-columns: 1.5fr repeat(6, 1fr); /* Problem + 6 platforms */
+            gap: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--blue);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: var(--blue);
+            text-align: center;
+        }
+       .comparison-grid-header span:first-child {
+            text-align: left;
+        }
+
+       .comparison-row {
+            display: grid;
+            grid-template-columns: 1.5fr repeat(6, 1fr);
+            gap: 1rem;
+            padding: 0.8rem 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+            align-items: center;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-align: center;
+        }
+       .comparison-row:last-child {
+            border-bottom: none;
+        }
+       .comparison-row span:first-child {
+            text-align: left;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+
+       .comparison-row.icon {
+            font-size: 1.5rem;
+        }
+       .comparison-row.solved {
+            color: var(--solved-color);
+        }
+       .comparison-row.not-solved {
+            color: var(--not-solved-color);
+        }
+
+        /* Feature Strength Comparison */
+       .feature-strength-comparison {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: var(--card-bg);
+            border-radius: 15px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 0 20px rgba(143, 0, 240, 0.1);
+        }
+
+       .feature-strength-comparison h3 {
+            text-align: center;
+            color: var(--violet);
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            text-shadow: 0 0 10px rgba(143, 0, 240, 0.5);
+        }
+
+       .strength-grid {
+            display: grid;
+            grid-template-columns: 1.5fr repeat(6, 1fr); /* Feature + 6 platforms */
+            gap: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--blue);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: var(--blue);
+            text-align: center;
+        }
+       .strength-grid span:first-child {
+            text-align: left;
+        }
+
+       .strength-row {
+            display: grid;
+            grid-template-columns: 1.5fr repeat(6, 1fr);
+            gap: 1rem;
+            padding: 0.8rem 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+            align-items: center;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-align: center;
+        }
+       .strength-row:last-child {
+            border-bottom: none;
+        }
+       .strength-row span:first-child {
+            text-align: left;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+
+       .strength-bar-container {
+            width: 80%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 0 auto;
+        }
+       .strength-bar {
+            height: 100%;
+            border-radius: 5px;
+            background: linear-gradient(90deg, var(--violet), var(--blue));
+        }
+       .strength-bar.low { width: 30%; background: var(--red); }
+       .strength-bar.medium { width: 60%; background: var(--yellow); }
+       .strength-bar.high { width: 90%; background: var(--green); }
+
+        @media (max-width: 768px) {
+           .comparison-grid-header,.comparison-row,.strength-grid,.strength-row {
+                grid-template-columns: 1fr; /* Stack columns on small screens */
+                text-align: left;
+            }
+           .comparison-grid-header span,.comparison-row span,.strength-grid span,.strength-row span {
+                text-align: left!important;
+            }
+           .comparison-row.icon,.strength-bar-container {
+                margin-left: 0;
+                text-align: left;
+            }
+           .strength-bar-container {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="loadingScreen">
+        <div class="loading-grid"></div>
+        <div class="loading-logo">IPNOTEC</div>
+        <div class="loading-subtitle">INNOVATIVE INTERNSHIPS</div>
+        <div class="loading-bar-container">
+            <div class="loading-bar"></div>
+            <div class="glow-border"></div>
+        </div>
+        <div class="loading-status">Initializing AI Core...</div>
+    </div>
+
+    <div id="mainContent">
+        <div class="cyber-grid"></div>
+        <div class="particles"></div>
+
+        <header>
+            <div class="logo-container">
+                <div class="ipnotec-logo">IPNOTEC</div>
+                <div class="i2i-logo">I2I</div>
+                <span class="io-animation" style="top: -15px; left: 30px;">I/O</span>
+                <span class="io-animation" style="bottom: -15px; right: 30px;">I/O</span>
+            </div>
+            <p class="tagline">Innovative Internships for a Future-Ready India</p>
+        </header>
+
+        <section class="hero">
+            <h1>Revolutionizing India's Internship Ecosystem</h1>
+            <p>The Indian higher education landscape, despite its significant expansion, faces a critical challenge: a profound imbalance between the burgeoning demand for internships and the limited availability of high-quality, structured opportunities. Millions of students struggle to gain practical experience, leading to a substantial skill-employability gap upon graduation. Concurrently, many companies, particularly small and medium enterprises (SMEs), lack the resources to establish effective internship programs, thus missing out on potential talent. IPNOTEC I2I emerges as an innovative internship aggregator platform poised to transform this ecosystem. Its vision is to seamlessly connect aspiring talent with relevant, impactful opportunities by leveraging advanced technology and a comprehensive network. The platform is strategically positioned to capitalize on India's rapidly growing internship market, which has witnessed a remarkable 103% increase in opportunities over the past three years.<a href="https://m.economictimes.com/jobs/hr-policies-trends/internship-opportunities-in-india-double-in-3-years-report/articleshow/119600100.cms" target="_blank">[1]</a>, <a href="https://asianlite.com/2025/lifestyle/india-sees-103-increase-in-internship-opportunities-since-2022-report/" target="_blank">[2]</a></p>
+            <div class="earn-badge">Earn Your Badge of Future Readiness</div>
+            <div class="studio-image">
+                <span class="studio-image-text">Future of Talent</span>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">The Problem: India's Critical Internship Supply-Demand Imbalance</h2>
+            <div class="content-section">
+                <div class="accordion-item">
+                    <h3 class="accordion-header">The Alarming Supply-Demand Gap</h3>
+                    <div class="accordion-content">
+                        <p>India's higher education sector has experienced considerable growth, now enrolling approximately 40 million students.<a href="https://businesswebsolutions.in/why-there-are-far-fewer-internships-than-indian-students-need/" target="_blank">[3]</a> This expansion, however, has not been matched by a commensurate increase in internship opportunities. Estimates indicate that only around 100,000 companies in India currently offer internships.<a href="https://businesswebsolutions.in/why-there-are-far-fewer-internships-than-indian-students-need/" target="_blank">[3]</a> This stark disparity, representing a ratio of roughly 400 students for every available internship, highlights a severe scarcity of practical training opportunities. This situation is not merely an inconvenience; it signifies a systemic bottleneck within the nation's talent pipeline.</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h3 class="accordion-header">Challenges Faced by Students</h3>
+                    <div class="accordion-content">
+                        <p>The intense competition for limited internship positions creates significant hurdles for students. Internships at prestigious multinational corporations (MNCs) such as Google, Amazon, and Microsoft are highly sought after, yet the number of available positions is extremely limited compared to the overwhelming applicant pool.<a href="https://businesswebsolutions.in/why-there-are-far-fewer-internships-than-indian-students-need/" target="_blank">[3]</a> A major contributing factor to this challenge is the pervasive skill mismatch. The "India Skills Report 2022" revealed that only about 48.7% of Indian graduates possess the skills required by the job market.<a href="https://businesswebsolutions.in/why-there-are-far-fewer-internships-than-indian-students-need/" target="_blank">[3]</a> This deficit is further evidenced by the alarming statistics from March 2025, which show that 83% of engineering graduates and 46% of B-school graduates remain jobless or without internship offers.<a href="https://timesofindia.indiatimes.com/education/news/73-of-recruiters-now-prioritise-talent-over-premier-college-tags-says-report/articleshow/119260075.cms" target="_blank">[4]</a></p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h3 class="accordion-header">Challenges Faced by Companies</h3>
+                    <div class="accordion-content">
+                        <p>On the employer side, many companies, particularly Small and Medium Enterprises (SMEs) and startups, face significant constraints in offering structured internship programs.<a href="https://businesswebsolutions.in/why-there-are-far-fewer-internships-than-indian-students-need/" target="_blank">[3]</a>, <a href="https://businesswebsolutions.in/why-there-are-far-fewer-internships-than-indian-students-need/#:~:text=A%20Limited%20Number%20of%20Companies%20Offering%20Internships&text=The%20challenge%20lies%20not%20only,to%20offer%20structured%20internship%20programs." target="_blank">[5]</a> These organizations often lack the dedicated HR teams, financial resources, or sufficient mentorship capacity required to develop and manage comprehensive internship initiatives. Furthermore, startups frequently operate in highly dynamic and volatile environments, which can make them hesitant to onboard interns who may require substantial training and supervision.<a href="https://businesswebsolutions.in/why-there-are-far-fewer-internships-than-indian-students-need/" target="_blank">[3]</a></p>
+                    </div>
+                </div>
+
+                <h4>Table 1: Indian Internship Market Overview</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Value</th>
+                            <th>Source</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Total Higher Education Enrollment (India)</td>
+                            <td>~40 Million</td>
+                            <td><a href="https://businesswebsolutions.in/why-there-are-far-fewer-internships-than-indian-students-need/" target="_blank">[3]</a></td>
+                        </tr>
+                        <tr>
+                            <td>Estimated Companies Offering Internships</td>
+                            <td>~100,000</td>
+                            <td><a href="https://businesswebsolutions.in/why-there-are-far-fewer-internships-than-indian-students-need/" target="_blank">[3]</a></td>
+                        </tr>
+                        <tr>
+                            <td>Employability Rate of Indian Graduates (2022)</td>
+                            <td>~48.7%</td>
+                            <td><a href="https://businesswebsolutions.in/why-there-are-far-fewer-internships-than-indian-students-need/" target="_blank">[3]</a></td>
+                        </tr>
+                        <tr>
+                            <td>Engineering Grads Jobless/No Internship (Mar 2025)</td>
+                            <td>83%</td>
+                            <td><a href="https://timesofindia.indiatimes.com/education/news/73-of-recruiters-now-prioritise-talent-over-premier-college-tags-says-report/articleshow/119260075.cms" target="_blank">[4]</a></td>
+                        </tr>
+                        <tr>
+                            <td>B-school Grads Jobless/No Internship (Mar 2025)</td>
+                            <td>46%</td>
+                            <td><a href="https://timesofindia.indiatimes.com/education/news/73-of-recruiters-now-prioritise-talent-over-premier-college-tags-says-report/articleshow/119260075.cms" target="_blank">[4]</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Market Opportunity & Key Trends</h2>
+            <div class="content-section">
+                <div class="accordion-item">
+                    <h3 class="accordion-header">Explosive Market Growth</h3>
+                    <div class="accordion-content">
+                        <p>The Indian internship market has demonstrated remarkable vitality, experiencing an impressive 103% increase in opportunities over the past three years, specifically from February 2022 to February 2025.<a href="https://m.economictimes.com/jobs/hr-policies-trends/internship-opportunities-in-india-double-in-3-years-report/articleshow/119600100.cms" target="_blank">[1]</a>, <a href="https://asianlite.com/2025/lifestyle/india-sees-103-increase-in-internship-opportunities-since-2022-report/" target="_blank">[2]</a>, <a href="https://m.economictimes.com/jobs/hr-policies-trends/internship-opportunities-in-india-double-in-3-years-report/articleshow/119600100.cms" target="_blank">[6]</a> This consistent upward trajectory is further underscored by a 23% growth in internship postings in 2024 alone.<a href="https://m.economictimes.com/jobs/hr-policies-trends/internship-opportunities-in-india-double-in-3-years-report/articleshow/119600100.cms" target="_blank">[1]</a></p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h3 class="accordion-header">Driving Forces: AI, Data Analytics, and Digital Transformation</h3>
+                    <div class="accordion-content">
+                        <p>The surge in internship opportunities is predominantly driven by the rapid advancements in artificial intelligence (AI), data analytics, and digital transformation across industries.<a href="https://m.economictimes.com/jobs/hr-policies-trends/internship-opportunities-in-india-double-in-3-years-report/articleshow/119600100.cms" target="_blank">[1]</a>, <a href="https://m.economictimes.com/jobs/hr-policies-trends/internship-opportunities-in-india-double-in-3-years-report/articleshow/119600100.cms" target="_blank">[6]</a> Companies are actively utilizing internships to provide hands-on experience and to identify and cultivate top talent early in these critical and evolving fields.<a href="https://m.economictimes.com/jobs/hr-policies-trends/internship-opportunities-in-india-double-in-3-years-report/articleshow/119600100.cms" target="_blank">[6]</a></p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h3 class="accordion-header">Shifting Work Models: Remote & Hybrid Internships</h3>
+                    <div class="accordion-content">
+                        <p>The adoption of flexible work models has significantly reshaped the internship landscape. A NASSCOM report indicates that 74% of Indian companies transitioned to remote or hybrid work methodologies.<a href="https://blog.ipemgzb.ac.in/the-rise-of-remote-internships-and-work-what-it-means-for-students/#:~:text=A%20report%20from%20NASSCOM%20says,the%20levels%20before%20the%20pandemic." target="_blank">[7]</a> This shift directly contributed to a 35% rise in remote internship postings on platforms like Internshala in 2021 compared to pre-pandemic levels.<a href="https://blog.ipemgzb.ac.in/the-rise-of-remote-internships-and-work-what-it-means-for-students/#:~:text=A%20report%20from%20NASSCOM%20says,the%20levels%20before%20the%20pandemic." target="_blank">[7]</a> India's workforce has embraced hybrid and remote work with high satisfaction rates, reporting 97% employee and 98% employer satisfaction.<a href="https://timesofindia.indiatimes.com/education/news/indias-600m-workforce-is-going-hybrid-these-7-careers-offer-maximum-flexibility/articleshow/122094520.cms" target="_blank">[8]</a></p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h3 class="accordion-header">Hiring Evolution: The Rise of Skill-Based Hiring</h3>
+                    <div class="accordion-content">
+                        <p>A significant transformation in recruitment practices is underway, with hiring managers increasingly shifting their focus from traditional academic credentials and institutional prestige towards a more dynamic, inclusive, and holistic approach: skill-based hiring.<a href="https://www.thehansindia.com/hans/young-hans/the-rise-of-skill-based-hiring-987812" target="_blank">[9]</a> Evidence suggests that 73% of recruiters now prioritize talent and practical abilities over premier college tags.<a href="https://timesofindia.indiatimes.com/education/news/73-of-recruiters-now-prioritise-talent-over-premier-college-tags-says-report/articleshow/119260075.cms" target="_blank">[4]</a> The World Economic Forum's (WEF) 2025 Jobs Report indicates that approximately 30% of Indian employers are looking to adopt skill-based hiring practices.<a href="https://www.thehansindia.com/hans/young-hans/the-rise-of-skill-based-hiring-987812" target="_blank">[9]</a></p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h3 class="accordion-header">Stipend Trends & Geographical Hotspots</h3>
+                    <div class="accordion-content">
+                        <p>The average monthly stipend for internships in India stands at Rs 25,432.<a href="https://m.economictimes.com/jobs/hr-policies-trends/internship-opportunities-in-india-double-in-3-years-report/articleshow/119600100.cms" target="_blank">[1]</a>, <a href="https://m.economictimes.com/jobs/hr-policies-trends/internship-opportunities-in-india-double-in-3-years-report/articleshow/119600100.cms" target="_blank">[6]</a> However, this average varies regionally, with cities like Hyderabad, Bangalore, Mumbai, Pune, and Gurgaon offering stipends that exceed the national average.<a href="https://m.economictimes.com/jobs/hr-policies-trends/internship-opportunities-in-india-double-in-3-years-report/articleshow/119600100.cms" target="_blank">[1]</a>, <a href="https://m.economictimes.com/jobs/hr-policies-trends/internship-opportunities-in-india-double-in-3-years-report/articleshow/119600100.cms" target="_blank">[6]</a> Geographically, Delhi, Karnataka, and Maharashtra lead the country in internship search activity.<a href="https://m.economictimes.com/jobs/hr-policies-trends/internship-opportunities-in-india-double-in-3-years-report/articleshow/119600100.cms" target="_blank">[1]</a>, <a href="https://m.economictimes.com/jobs/hr-policies-trends/internship-opportunities-in-india-double-in-3-years-report/articleshow/119600100.cms" target="_blank">[6]</a></p>
+                    </div>
+                </div>
+
+                <h4>Table 2: Indian Internship Market Growth & Key Trends (2022-2025)</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Trend/Metric</th>
+                            <th>Value</th>
+                            <th>Source</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Internship Opportunity Growth (2022-2025)</td>
+                            <td>103%</td>
+                            <td><a href="https://m.economictimes.com/jobs/hr-policies-trends/internship-opportunities-in-india-double-in-3-years-report/articleshow/119600100.cms" target="_blank">[1]</a>, <a href="https://asianlite.com/2025/lifestyle/india-sees-103-increase-in-internship-opportunities-since-2022-report/" target="_blank">[2]</a>, <a href="https://m.economictimes.com/jobs/hr-policies-trends/internship-opportunities-in-india-double-in-3-years-report/articleshow/119600100.cms" target="_blank">[6]</a></td>
+                        </tr>
+                        <tr>
+                            <td>Internship Postings Growth (2024)</td>
+                            <td>23%</td>
+                            <td><a href="https://m.economictimes.com/jobs/hr-policies-trends/internship-opportunities-in-india-double-in-3-years-report/articleshow/119600100.cms" target="_blank">[1]</a></td>
+                        </tr>
+                        <tr>
+                            <td>Average Monthly Stipend (India)</td>
+                            <td>Rs 25,432</td>
+                            <td><a href="https://m.economictimes.com/jobs/hr-policies-trends/internship-opportunities-in-india-double-in-3-years-report/articleshow/119600100.cms" target="_blank">[1]</a>, <a href="https://m.economictimes.com/jobs/hr-policies-trends/internship-opportunities-in-india-double-in-3-years-report/articleshow/119600100.cms" target="_blank">[6]</a></td>
+                        </tr>
+                        <tr>
+                            <td>Top Internship Search Regions</td>
+                            <td>Delhi (7.2%), Karnataka (6.8%), Maharashtra (6.2%)</td>
+                            <td><a href="https://m.economictimes.com/jobs/hr-policies-trends/internship-opportunities-in-india-double-in-3-years-report/articleshow/119600100.cms" target="_blank">[1]</a>, <a href="https://m.economictimes.com/jobs/hr-policies-trends/internship-opportunities-in-india-double-in-3-years-report/articleshow/119600100.cms" target="_blank">[6]</a></td>
+                        </tr>
+                        <tr>
+                            <td>Companies Adopting Skill-Based Hiring (WEF 2025)</td>
+                            <td>~30%</td>
+                            <td><a href="https://www.thehansindia.com/hans/young-hans/the-rise-of-skill-based-hiring-987812" target="_blank">[9]</a></td>
+                        </tr>
+                        <tr>
+                            <td>Recruiters Prioritizing Talent over Pedigree</td>
+                            <td>73%</td>
+                            <td><a href="https://timesofindia.indiatimes.com/education/news/73-of-recruiters-now-prioritise-talent-over-premier-college-tags-says-report/articleshow/119260075.cms" target="_blank">[4]</a></td>
+                        </tr>
+                        <tr>
+                            <td>Remote Internship Postings Increase (2021 vs. pre-pandemic)</td>
+                            <td>35%</td>
+                            <td><a href="https://blog.ipemgzb.ac.in/the-rise-of-remote-internships-and-work-what-it-means-for-students/#:~:text=A%20report%20from%20NASSCOM%20says,the%20levels%20before%20the%20pandemic." target="_blank">[7]</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">The IPNOTEC I2I Solution: An Innovative Aggregator Platform</h2>
+            <div class="content-section">
+                <div class="accordion-item">
+                    <h3 class="accordion-header">Core Aggregator Model</h3>
+                    <div class="accordion-content">
+                        <p>IPNOTEC I2I operates as a robust network model, organizing the highly fragmented internship sector under a single, trusted brand.<a href="https://www.feedough.com/aggregator-business-model/" target="_blank">[10]</a> The platform partners with various companies offering internships, listing their programs with transparent branding, clear stipend details, and user reviews.<a href="https://www.apptunix.com/blog/aggregator-business-model-a-complete-guide/" target="_blank">[11]</a> Students, as users, can then browse, compare, and secure internships directly through the intuitive interface, utilizing filters, reviews, and comprehensive program information.<a href="https://www.apptunix.com/blog/aggregator-business-model-a-complete-guide/" target="_blank">[11]</a> By operating as an aggregator, IPNOTEC can standardize the quality and experience of internships across a diverse range of providers, directly addressing the prevalent lack of "structured internship programs" often observed in SMEs.<a href="https://businesswebsolutions.in/why-there-are-far-fewer-internships-than-indian-students-need/" target="_blank">[3]</a>, <a href="https://businesswebsolutions.in/why-there-are-far-fewer-internships-than-indian-students-need/#:~:text=A%20Limited%20Number%20of%20Companies%20Offering%20Internships&text=The%20challenge%20lies%20not%20only,to%20offer%20structured%20internship%20programs." target="_blank">[5]</a></p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h3 class="accordion-header">"Innovative Internships" - The Differentiator</h3>
+                    <div class="accordion-content">
+                        <p>The "innovative" aspect of IPNOTEC I2I is not merely a descriptive term; it represents a strategic response to the evolving demands of the job market. The platform extends beyond traditional listings by focusing on opportunities that align with the rapid growth of "AI, data analytics, and digital transformation".<a href="https://m.economictimes.com/jobs/hr-policies-trends/internship-opportunities-in-india-double-in-3-years-report/articleshow/119600100.cms" target="_blank">[1]</a>, <a href="https://m.economictimes.com/jobs/hr-policies-trends/internship-opportunities-in-india-double-in-3-years-report/articleshow/119600100.cms" target="_blank">[6]</a> IPNOTEC emphasizes skill-based internships and projects that enable students to build a "career-ready portfolio".<a href="https://www.thehansindia.com/hans/young-hans/the-rise-of-skill-based-hiring-987812" target="_blank">[9]</a>, <a href="https://www.nullclass.com/" target="_blank">[12]</a> Furthermore, the platform actively facilitates remote and hybrid internships to maximize accessibility and flexibility, tapping into India's highly satisfied hybrid workforce.<a href="https://blog.ipemgzb.ac.in/the-rise-of-remote-internships-and-work-what-it-means-for-students/#:~:text=A%20report%20from%20NASSCOM%20says,the%20levels%20before%20the%20pandemic." target="_blank">[7]</a>, <a href="https://timesofindia.indiatimes.com/education/news/indias-600m-workforce-is-going-hybrid-these-7-careers-offer-maximum-flexibility/articleshow/122094520.cms" target="_blank">[8]</a> This strategic focus on tech-driven, skill-based, and flexible opportunities directly addresses the critical skill mismatch and employability crisis identified in the market.<a href="https://timesofindia.indiatimes.com/education/news/73-of-recruiters-now-prioritise-talent-over-premier-college-tags-says-report/articleshow/119260075.cms" target="_blank">[4]</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">How IPNOTEC I2I Works: Core Features & User Experience</h2>
+            <div class="content-section">
+                <div class="accordion-item">
+                    <h3 class="accordion-header">For Students</h3>
+                    <div class="accordion-content">
+                        <p>IPNOTEC I2I provides a comprehensive suite of features designed to empower students throughout their internship journey. Students create a detailed profile, which functions as a digital resume.<a href="https://internshala.com/" target="_blank">[13]</a> An AI-powered system then intelligently matches them with relevant internships based on their skills, interests, and career aspirations, moving beyond simple keyword searches. The platform offers access to a wide array of internship listings, meticulously categorized by location (including major hubs like Delhi, Bangalore, and Mumbai), industry (such as IT, MBA, Engineering, Marketing, and Design), and type (e.g., Summer, Full-Time, Virtual, Paid).<a href="https://internshala.com/" target="_blank">[13]</a>, <a href="https://www.letsintern.com/" target="_blank">[14]</a></p>
+                        <p>A crucial aspect of the platform is its integrated approach to skill development and mentorship. IPNOTEC seamlessly incorporates online training courses and resources to equip students with essential, in-demand skills.<a href="https://www.nullclass.com/" target="_blank">[12]</a>, <a href="https://internshala.com/" target="_blank">[13]</a> It also facilitates opportunities for "paid internships with mentorship," where students receive guidance from senior developers and industry experts.<a href="https://www.nullclass.com/" target="_blank">[12]</a> Features like "Daily Doubt Clearing Sessions" and "Enhanced Interactive Training Lectures" ensure continuous learning and provide immediate support, addressing the critical skill mismatch and making students genuinely "industry-ready".<a href="https://www.nullclass.com/" target="_blank">[12]</a>, <a href="https://internshala.com/" target="_blank">[13]</a> Students also work on "real-world projects" to build an impressive portfolio that effectively showcases their abilities to potential employers.<a href="https://www.nullclass.com/" target="_blank">[12]</a> The application process is streamlined, allowing direct application through the platform, with progress monitored via a personalized dashboard.<a href="https://internshala.com/" target="_blank">[13]</a></p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h3 class="accordion-header">For Employers (Companies)</h3>
+                    <div class="accordion-content">
+                        <p>For companies, IPNOTEC I2I offers robust tools to streamline talent acquisition and program management. Employers can post internship opportunities and leverage AI-powered screening tools to identify talent with greater precision.<a href="https://www.thehansindia.com/hans/young-hans/the-rise-of-skill-based-hiring-987812" target="_blank">[9]</a>, <a href="https://in.indeed.com/hire" target="_blank">[15]</a> This provides access to a wider and more diverse talent pool, including "self-taught coders, bootcamp graduates, and career changers," aligning with the growing trend of skill-based hiring.<a href="https://www.thehansindia.com/hans/young-hans/the-rise-of-skill-based-hiring-987812" target="_blank">[9]</a></p>
+                        <p>Recognizing the challenges faced by SMEs, IPNOTEC provides structured program support, offering templates and guidance for creating effective internship programs.<a href="https://businesswebsolutions.in/why-there-are-far-fewer-internships-than-indian-students-need/" target="_blank">[3]</a>, <a href="https://businesswebsolutions.in/why-there-are-far-fewer-internships-than-indian-students-need/#:~:text=A%20Limited%20Number%20of%20Companies%20Offering%20Internships&text=The%20challenge%20lies%20not%20only,to%20offer%20structured%20internship%20programs." target="_blank">[5]</a> The platform also facilitates efficient candidate management through a comprehensive dashboard, enabling companies to track applications, communicate with candidates, and schedule virtual or hybrid interviews directly within the system.<a href="https://in.indeed.com/hire" target="_blank">[15]</a>, <a href="https://in.indeed.com/" target="_blank">[16]</a> Furthermore, the platform can provide performance analytics, offering deeper insights into candidate engagement and program effectiveness, which is implied by the aggregator model's capacity for "Data Analytics & Business Services".<a href="https://www.apptunix.com/blog/aggregator-business-model-a-complete-guide/" target="_blank">[11]</a></p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h3 class="accordion-header">Leveraging Technology (AI and Data)</h3>
+                    <div class="accordion-content">
+                        <p>IPNOTEC I2I strategically leverages technology to enhance efficiency and effectiveness. The platform utilizes AI to "accelerate job matching" and automate repetitive tasks such as initial resume screening.<a href="https://www.tcs.com/what-we-do/industries/high-tech/white-paper/ai-transforming-future-staffing-recruitment" target="_blank"></a> However, the platform adopts a nuanced approach to AI integration. It acknowledges the critical need for "authentic engagement and cultural alignment" in the hiring process.<a href="https://timesofindia.indiatimes.com/education/news/google-ceo-sundar-pichai-emphasises-in-person-interviews-how-ai-is-failing-to-pick-the-right-talent/articleshow/123334845.cms" target="_blank">[17]</a> To this end, IPNOTEC facilitates hybrid interview models, allowing companies to conduct initial virtual screenings while supporting in-person assessments for final stages, where human interaction is indispensable for discerning true capability and fit.<a href="https://timesofindia.indiatimes.com/education/news/google-ceo-sundar-pichai-emphasises-in-person-interviews-how-ai-is-failing-to-pick-the-right-talent/articleshow/123334845.cms" target="_blank">[17]</a> This balanced approach to AI, which combines automation with the essential human element, is crucial for building trust and ensuring the quality of placements. The platform is also committed to "ethical AI usage in hiring" and adheres to developing "regulatory frameworks" for data autonomy.<a href="https://www.tcs.com/what-we-do/industries/high-tech/white-paper/ai-transforming-future-staffing-recruitment" target="_blank"></a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Competitive Landscape & IPNOTEC's Differentiation</h2>
+            <div class="content-section">
+                <div class="accordion-item">
+                    <h3 class="accordion-header">Existing Platforms Overview</h3>
+                    <div class="accordion-content">
+                        <p>The market currently includes several prominent players:</p>
+                        <ul>
+                            <li><strong>Internshala:</strong> Recognized as a "pioneer" in the Indian internship landscape, Internshala offers a "vast repository of internship opportunities" and provides "skill development resources".<a href="https://internshala.com/" target="_blank">[13]</a>, <a href="https://www.letsintern.com/" target="_blank">[14]</a>, <a href="https://varthana.com/student/internship-platforms-for-indian-students" target="_blank">[18]</a></li>
+                            <li><strong>LinkedIn:</strong> A "globally recognized professional networking platform," LinkedIn enables users to create comprehensive profiles and offers professional development resources.<a href="https://varthana.com/student/internship-platforms-for-indian-students" target="_blank">[18]</a>, <a href="https://careers.linkedin.com/pathways-programs/internships" target="_blank">[19]</a></li>
+                            <li><strong>Indeed India:</strong> As a "global job search engine," Indeed India boasts an "extensive database of internship opportunities," aggregating listings from various sources.<a href="https://in.indeed.com/" target="_blank">[16]</a>, <a href="https://varthana.com/student/internship-platforms-for-indian-students" target="_blank">[18]</a> It has reported a "steady increase in internship postings, with a 20% year-over-year growth".<a href="https://varthana.com/student/internship-platforms-for-indian-students" target="_blank">[18]</a></li>
+                            <li><strong>Naukri.com:</strong> A "pioneer in the Indian job search scene," Naukri.com features a "dedicated internship section" and a "huge data base".<a href="https://varthana.com/student/internship-platforms-for-indian-students" target="_blank">[18]</a>, <a href="https://www.g2.com/products/naukri-com/reviews" target="_blank">[20]</a> While it offers a large database, some users report issues with irrelevant recommendations or promotional calls.<a href="https://www.g2.com/products/naukri-com/reviews" target="_blank">[20]</a>, <a href="https://www.reddit.com/r/IndianWorkplace/comments/1j0c9t2/my_experience_with_naukri_how_it_works_like_a/" target="_blank">[21]</a></li>
+                            <li><strong>LetsIntern:</strong> This platform adopts a "curated approach" to internship opportunities, categorizing them effectively by industry, location, and duration.<a href="https://www.letsintern.com/" target="_blank">[14]</a>, <a href="https://varthana.com/student/internship-platforms-for-indian-students" target="_blank">[18]</a></li>
+                        </ul>
+                        <p>Despite the presence and widespread use of these established platforms, the persistent supply-demand gap <a href="https://businesswebsolutions.in/why-there-are-far-fewer-internships-than-indian-students-need/" target="_blank">[3]</a> and the high rates of graduate unemployment <a href="https://timesofindia.indiatimes.com/education/news/73-of-recruiters-now-prioritise-talent-over-premier-college-tags-says-report/articleshow/119260075.cms" target="_blank">[4]</a> indicate that existing solutions are not fully resolving the core problem.</p>
+                    </div>
+                </div>
+
+                <div class="comparison-container">
+                    <h3>IPNOTEC's Problem-Solving Edge</h3>
+                    <div class="comparison-grid-header">
+                        <span>Problem Solved?</span>
+                        <span>IPNOTEC I2I</span>
+                        <span>Internshala</span>
+                        <span>LinkedIn</span>
+                        <span>Indeed India</span>
+                        <span>Naukri.com</span>
+                        <span>LetsIntern</span>
+                    </div>
+                    <div class="comparison-row">
+                        <span>Supply-Demand Gap</span>
+                        <i class="fas fa-check-circle icon solved"></i>
+                        <i class="fas fa-times-circle icon not-solved"></i>
+                        <i class="fas fa-times-circle icon not-solved"></i>
+                        <i class="fas fa-times-circle icon not-solved"></i>
+                        <i class="fas fa-times-circle icon not-solved"></i>
+                        <i class="fas fa-times-circle icon not-solved"></i>
+                    </div>
+                    <div class="comparison-row">
+                        <span>Skill Mismatch / Employability Gap</span>
+                        <i class="fas fa-check-circle icon solved"></i>
+                        <i class="fas fa-check-circle icon solved"></i>
+                        <i class="fas fa-times-circle icon not-solved"></i>
+                        <i class="fas fa-times-circle icon not-solved"></i>
+                        <i class="fas fa-times-circle icon not-solved"></i>
+                        <i class="fas fa-times-circle icon not-solved"></i>
+                    </div>
+                    <div class="comparison-row">
+                        <span>SME Resource Constraints</span>
+                        <i class="fas fa-check-circle icon solved"></i>
+                        <i class="fas fa-times-circle icon not-solved"></i>
+                        <i class="fas fa-times-circle icon not-solved"></i>
+                        <i class="fas fa-times-circle icon not-solved"></i>
+                        <i class="fas fa-times-circle icon not-solved"></i>
+                        <i class="fas fa-times-circle icon not-solved"></i>
+                    </div>
+                    <div class="comparison-row">
+                        <span>Lack of Future-Ready Skills Focus</span>
+                        <i class="fas fa-check-circle icon solved"></i>
+                        <i class="fas fa-times-circle icon not-solved"></i>
+                        <i class="fas fa-times-circle icon not-solved"></i>
+                        <i class="fas fa-times-circle icon not-solved"></i>
+                        <i class="fas fa-times-circle icon not-solved"></i>
+                        <i class="fas fa-times-circle icon not-solved"></i>
+                    </div>
+                    <div class="comparison-row">
+                        <span>Limited Remote/Hybrid Options</span>
+                        <i class="fas fa-check-circle icon solved"></i>
+                        <i class="fas fa-check-circle icon solved"></i>
+                        <i class="fas fa-check-circle icon solved"></i>
+                        <i class="fas fa-check-circle icon solved"></i>
+                        <i class="fas fa-times-circle icon not-solved"></i>
+                        <i class="fas fa-check-circle icon solved"></i>
+                    </div>
+                </div>
+
+                <div class="feature-strength-comparison">
+                    <h3>Feature Strength Comparison</h3>
+                    <div class="strength-grid">
+                        <span>Feature Strength</span>
+                        <span>IPNOTEC I2I</span>
+                        <span>Internshala</span>
+                        <span>LinkedIn</span>
+                        <span>Indeed India</span>
+                        <span>Naukri.com</span>
+                        <span>LetsIntern</span>
+                    </div>
+                    <div class="strength-row">
+                        <span>Holistic Skill Dev.</span>
+                        <div class="strength-bar-container"><div class="strength-bar high"></div></div>
+                        <div class="strength-bar-container"><div class="strength-bar medium"></div></div>
+                        <div class="strength-bar-container"><div class="strength-bar low"></div></div>
+                        <div class="strength-bar-container"><div class="strength-bar low"></div></div>
+                        <div class="strength-bar-container"><div class="strength-bar low"></div></div>
+                        <div class="strength-bar-container"><div class="strength-bar low"></div></div>
+                    </div>
+                    <div class="strength-row">
+                        <span>SME Program Support</span>
+                        <div class="strength-bar-container"><div class="strength-bar high"></div></div>
+                        <div class="strength-bar-container"><div class="strength-bar low"></div></div>
+                        <div class="strength-bar-container"><div class="strength-bar low"></div></div>
+                        <div class="strength-bar-container"><div class="strength-bar low"></div></div>
+                        <div class="strength-bar-container"><div class="strength-bar low"></div></div>
+                        <div class="strength-bar-container"><div class="strength-bar low"></div></div>
+                    </div>
+                    <div class="strength-row">
+                        <span>Intelligent/Ethical AI Matching</span>
+                        <div class="strength-bar-container"><div class="strength-bar high"></div></div>
+                        <div class="strength-bar-container"><div class="strength-bar low"></div></div>
+                        <div class="strength-bar-container"><div class="strength-bar medium"></div></div>
+                        <div class="strength-bar-container"><div class="strength-bar medium"></div></div>
+                        <div class="strength-bar-container"><div class="strength-bar low"></div></div>
+                        <div class="strength-bar-container"><div class="strength-bar low"></div></div>
+                    </div>
+                    <div class="strength-row">
+                        <span>Focus on Future-Ready Roles</span>
+                        <div class="strength-bar-container"><div class="strength-bar high"></div></div>
+                        <div class="strength-bar-container"><div class="strength-bar medium"></div></div>
+                        <div class="strength-bar-container"><div class="strength-bar medium"></div></div>
+                        <div class="strength-bar-container"><div class="strength-bar medium"></div></div>
+                        <div class="strength-bar-container"><div class="strength-bar low"></div></div>
+                        <div class="strength-bar-container"><div class="strength-bar low"></div></div>
+                    </div>
+                    <div class="strength-row">
+                        <span>Hybrid/Remote First Approach</span>
+                        <div class="strength-bar-container"><div class="strength-bar high"></div></div>
+                        <div class="strength-bar-container"><div class="strength-bar medium"></div></div>
+                        <div class="strength-bar-container"><div class="strength-bar medium"></div></div>
+                        <div class="strength-bar-container"><div class="strength-bar medium"></div></div>
+                        <div class="strength-bar-container"><div class="strength-bar low"></div></div>
+                        <div class="strength-bar-container"><div class="strength-bar medium"></div></div>
+                    </div>
+                    <div class="strength-row">
+                        <span>Extensive Listings (Volume)</span>
+                        <div class="strength-bar-container"><div class="strength-bar medium"></div></div>
+                        <div class="strength-bar-container"><div class="strength-bar high"></div></div>
+                        <div class="strength-bar-container"><div class="strength-bar high"></div></div>
+                        <div class="strength-bar-container"><div class="strength-bar high"></div></div>
+                        <div class="strength-bar-container"><div class="strength-bar high"></div></div>
+                        <div class="strength-bar-container"><div class="strength-bar medium"></div></div>
+                    </div>
+                    <div class="strength-row">
+                        <span>Professional Networking</span>
+                        <div class="strength-bar-container"><div class="strength-bar medium"></div></div>
+                        <div class="strength-bar-container"><div class="strength-bar low"></div></div>
+                        <div class="strength-bar-container"><div class="strength-bar high"></div></div>
+                        <div class="strength-bar-container"><div class="strength-bar low"></div></div>
+                        <div class="strength-bar-container"><div class="strength-bar low"></div></div>
+                        <div class="strength-bar-container"><div class="strength-bar low"></div></div>
+                    </div>
+                    <div class="strength-row">
+                        <span>Spam/Irrelevant Recommendations</span>
+                        <div class="strength-bar-container"><div class="strength-bar high"></div></div> <div class="strength-bar-container"><div class="strength-bar medium"></div></div>
+                        <div class="strength-bar-container"><div class="strength-bar medium"></div></div>
+                        <div class="strength-bar-container"><div class="strength-bar medium"></div></div>
+                        <div class="strength-bar-container"><div class="strength-bar low"></div></div> <div class="strength-bar-container"><div class="strength-bar medium"></div></div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h3 class="accordion-header">IPNOTEC I2I's Unique Selling Propositions (USPs)</h3>
+                    <div class="accordion-content">
+                        <p>IPNOTEC I2I differentiates itself by offering a more comprehensive and targeted solution:</p>
+                        <ul>
+                            <li><strong>Holistic Skill-to-Opportunity Bridging:</strong> Unlike platforms that primarily serve as listing services, IPNOTEC integrates skill development, mentorship, and project-based learning directly into the internship journey.<a href="https://www.nullclass.com/" target="_blank">[12]</a> This approach directly addresses the critical skill mismatch <a href="https://businesswebsolutions.in/why-there-are-far-fewer-internships-than-indian-students-need/" target="_blank">[3]</a> and ensures students are genuinely "industry-ready".<a href="https://m.economictimes.com/jobs/hr-policies-trends/internship-opportunities-in-india-double-in-3-years-report/articleshow/119600100.cms" target="_blank">[6]</a>, <a href="https://www.thehansindia.com/hans/young-hans/the-rise-of-skill-based-hiring-987812" target="_blank">[9]</a></li>
+                            <li><strong>SME Empowerment:</strong> IPNOTEC provides structured program templates and streamlined management tools specifically designed to support SMEs.<a href="https://businesswebsolutions.in/why-there-are-far-fewer-internships-than-indian-students-need/" target="_blank">[3]</a>, <a href="https://businesswebsolutions.in/why-there-are-far-fewer-internships-than-indian-students-need/#:~:text=A%20Limited%20Number%20of%20Companies%20Offering%20Internships&text=The%20challenge%20lies%20not%20only,to%20offer%20structured%20internship%20programs." target="_blank">[5]</a> This capability is crucial for unlocking a vast, underserved supply of internships, addressing a significant gap in the current market.</li>
+                            <li><strong>Intelligent & Ethical AI Matching:</strong> The platform leverages AI for precise matching while incorporating hybrid assessment models to ensure "genuine understanding" and "cultural alignment".<a href="https://timesofindia.indiatimes.com/education/news/google-ceo-sundar-pichai-emphasises-in-person-interviews-how-ai-is-failing-to-pick-the-right-talent/articleshow/123334845.cms" target="_blank">[17]</a> This balanced approach builds trust and ensures quality, distinguishing it from approaches that might rely solely on automated screening.</li>
+                            <li><strong>Focus on Future-Ready Roles:</strong> IPNOTEC prioritizes internships in high-growth sectors such as AI, data analytics, and digital transformation.<a href="https://m.economictimes.com/jobs/hr-policies-trends/internship-opportunities-in-india-double-in-3-years-report/articleshow/119600100.cms" target="_blank">[1]</a>, <a href="https://m.economictimes.com/jobs/hr-policies-trends/internship-opportunities-in-india-double-in-3-years-report/articleshow/119600100.cms" target="_blank">[6]</a> This strategic alignment with market trends caters to the preferences of GenZ professionals who seek dynamic and skill-based roles.<a href="https://timesofindia.indiatimes.com/education/news/73-of-recruiters-now-prioritise-talent-over-premier-college-tags-says-report/articleshow/119260075.cms" target="_blank">[4]</a></li>
+                            <li><strong>Hybrid/Remote First Approach:</strong> The platform actively promotes and facilitates remote and hybrid internships, expanding access and flexibility for both students and companies across geographical boundaries.<a href="https://blog.ipemgzb.ac.in/the-rise-of-remote-internships-and-work-what-it-means-for-students/#:~:text=A%20report%20from%20NASSCOM%20says,the%20levels%20before%20the%20pandemic." target="_blank">[7]</a>, <a href="https://timesofindia.indiatimes.com/education/news/indias-600m-workforce-is-going-hybrid-these-7-careers-offer-maximum-flexibility/articleshow/122094520.cms" target="_blank">[8]</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2 class="section-title">Business Model & Revenue Streams</h2>
+            <div class="content-section">
+                <div class="accordion-item">
+                    <h3 class="accordion-header">Aggregator Revenue Principles</h3>
+                    <div class="accordion-content">
